@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClimaStore Italia – Climatizzatori</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f8fb;--card:#fff;--tx:#12202e;--mut:#5b6b7a;--bd:#dbe4ec;--pri:#0a74da;--pri-tx:#fff;--ok:#16794c;--chip:#e6f1fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d151d;--card:#16212c;--tx:#e8eef4;--mut:#93a4b4;--bd:#273645;--pri:#4aa3ff;--pri-tx:#06121f;--ok:#4cc38a;--chip:#1c3248}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d151d;--card:#16212c;--tx:#e8eef4;--mut:#93a4b4;--bd:#273645;--pri:#4aa3ff;--pri-tx:#06121f;--ok:#4cc38a;--chip:#1c3248}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{font-weight:800;font-size:1.2rem}.logo span{color:var(--pri)}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px}
+button.p{background:var(--pri);color:var(--pri-tx);border-color:var(--pri);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:40px 16px;text-align:center;background:linear-gradient(135deg,var(--chip),var(--bg))}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.6rem)}
+.hero p{margin:0 auto;max-width:620px;color:var(--mut)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.perks span{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;font-size:.85rem}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+label{font-size:.8rem;color:var(--mut);display:block}
+input,select{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pic{height:90px;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.card h3{margin:4px 0 0;font-size:1rem}
+.meta{color:var(--mut);font-size:.85rem}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:var(--chip);border-radius:6px;padding:1px 8px;font-size:.75rem}
+.cls{background:var(--ok);color:#fff;font-weight:700}
+.price{font-size:1.3rem;font-weight:800;margin-top:auto}
+.empty{text-align:center;color:var(--mut);padding:40px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
+#ov.on{display:block}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:700}
+.db{flex:1;overflow:auto;padding:12px 16px}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.row .n{flex:1;font-size:.9rem}
+.q{display:flex;align-items:center;gap:6px}
+.q button{padding:2px 9px}
+.df{padding:14px 16px;border-top:1px solid var(--bd)}
+.tot{display:flex;justify-content:space-between;margin:2px 0}
+.chk{display:grid;gap:8px;margin-top:10px}
+.ok{text-align:center;padding:30px 10px}
+.ok b{color:var(--ok);font-size:1.2rem}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:24px 16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">❄️ Clima<span>Store</span> Italia</div>
+  <div class="sp"></div>
+  <button id="cb" class="p">🛒 Carrello (<span id="cc">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Il comfort giusto per ogni stanza</h1>
+  <p>Scegli il climatizzatore in base a metratura, tipologia e budget. Prezzi IVA inclusa.</p>
+  <div class="perks"><span>🚚 Spedizione gratuita sopra 500 €</span><span>🔧 Installazione in tutta Italia</span><span>↩️ Reso entro 14 giorni</span></div>
+</section>
+
+<main>
+  <div class="filters">
+    <div><label for="q">Cerca</label><input id="q" type="search" placeholder="Es. inverter, WiFi…"></div>
+    <div><label for="t">Tipologia</label><select id="t"><option value="">Tutte</option><option>Monosplit</option><option>Dualsplit</option><option>Portatile</option></select></div>
+    <div><label for="a">Superficie (m²)</label><input id="a" type="number" min="0" placeholder="Es. 25"></div>
+    <div><label for="p">Prezzo max (€)</label><input id="p" type="number" min="0" placeholder="Es. 800"></div>
+    <div><label for="s">Ordina per</label><select id="s"><option value="pa">Prezzo crescente</option><option value="pd">Prezzo decrescente</option><option value="b">Potenza (BTU)</option></select></div>
+  </div>
+  <div id="g" class="grid"></div>
+</main>
+<footer>Sito dimostrativo · prodotti e prezzi di esempio · © ClimaStore Italia</footer>
+
+<div id="ov"></div>
+<aside id="dr" aria-label="Carrello">
+  <div class="dh"><span>Il tuo carrello</span><button id="cx">✕</button></div>
+  <div class="db" id="cl"></div>
+  <div class="df" id="cf"></div>
+</aside>
+
+<script>
+var P=[
+{id:1,n:"Monosplit Comfort 9000 BTU",t:"Monosplit",b:9000,m:25,c:"A++",w:1,pr:429},
+{id:2,n:"Monosplit Comfort 12000 BTU",t:"Monosplit",b:12000,m:35,c:"A++",w:1,pr:519},
+{id:3,n:"Monosplit Eco 18000 BTU",t:"Monosplit",b:18000,m:55,c:"A+++",w:1,pr:769},
+{id:4,n:"Monosplit Base 9000 BTU",t:"Monosplit",b:9000,m:25,c:"A+",w:0,pr:349},
+{id:5,n:"Dualsplit Family 9+9",t:"Dualsplit",b:18000,m:50,c:"A++",w:1,pr:899},
+{id:6,n:"Dualsplit Family 9+12",t:"Dualsplit",b:21000,m:60,c:"A++",w:1,pr:979},
+{id:7,n:"Dualsplit Premium 12+12",t:"Dualsplit",b:24000,m:70,c:"A+++",w:1,pr:1189},
+{id:8,n:"Portatile Cool 9000 BTU",t:"Portatile",b:9000,m:22,c:"A",w:0,pr:279},
+{id:9,n:"Portatile Smart 12000 BTU",t:"Portatile",b:12000,m:32,c:"A",w:1,pr:359}
+];
+var cart={},lim=500,iva=0.22;
+try{cart=JSON.parse(localStorage.getItem("cs_cart")||"{}")||{}}catch(e){cart={}}
+function $(i){return document.getElementById(i)}
+function eur(n){return n.toLocaleString("it-IT",{style:"currency",currency:"EUR"})}
+function save(){try{localStorage.setItem("cs_cart",JSON.stringify(cart))}catch(e){}}
+function icon(t){return t=="Portatile"?"🧊":t=="Dualsplit"?"🏠":"❄️"}
+
+function render(){
+  var q=$("q").value.toLowerCase(),t=$("t").value,a=+$("a").value||0,mx=+$("p").value||0,s=$("s").value;
+  var L=P.filter(function(x){
+    var txt=(x.n+" "+x.t+" "+(x.w?"wifi":"")+" inverter "+x.c).toLowerCase();
+    return (!q||txt.indexOf(q)>-1)&&(!t||x.t==t)&&(!a||x.m>=a)&&(!mx||x.pr<=mx);
+  });
+  L.sort(function(x,y){return s=="pd"?y.pr-x.pr:s=="b"?y.b-x.b:x.pr-y.pr});
+  $("g").innerHTML=L.length?L.map(function(x){
+    return '<div class="card"><div class="pic">'+icon(x.t)+'</div><h3>'+x.n+'</h3>'+
+    '<div class="meta">'+x.t+' · fino a '+x.m+' m²</div>'+
+    '<div class="tags"><span class="tag cls">'+x.c+'</span><span class="tag">Inverter</span>'+(x.w?'<span class="tag">WiFi</span>':'')+'<span class="tag">'+x.b+' BTU</span></div>'+
+    '<div class="price">'+eur(x.pr)+'</div><button class="p" data-add="'+x.id+'">Aggiungi al carrello</button></div>';
+  }).join(""):'<div class="empty" style="grid-column:1/-1">Nessun prodotto trovato. Prova a modificare i filtri.</div>';
+}
+
+function items(){return P.filter(function(x){return cart[x.id]}).map(function(x){return {p:x,q:cart[x.id]}})}
+function drawCart(msg){
+  var I=items(),n=0,sub=0;
+  I.forEach(function(i){n+=i.q;sub+=i.q*i.p.pr});
+  $("cc").textContent=n;
+  if(msg){$("cl").innerHTML='<div class="ok"><b>✓ Ordine ricevuto!</b><p>Grazie '+msg+'. Riceverai una conferma via email (simulazione).</p></div>';$("cf").innerHTML='<button id="cl2">Chiudi</button>';return}
+  if(!I.length){$("cl").innerHTML='<div class="empty">Il carrello è vuoto.</div>';$("cf").innerHTML='';return}
+  $("cl").innerHTML=I.map(function(i){
+    return '<div class="row"><div class="n">'+i.p.n+'<div class="meta">'+eur(i.p.pr)+'</div></div>'+
+    '<div class="q"><button data-d="'+i.p.id+'">−</button><span>'+i.q+'</span><button data-u="'+i.p.id+'">+</button></div>'+
+    '<button data-r="'+i.p.id+'" aria-label="Rimuovi">🗑</button></div>';
+  }).join("");
+  var sh=sub>=lim?0:29,tot=sub+sh,vat=tot-tot/(1+iva);
+  $("cf").innerHTML='<div class="tot"><span>Subtotale</span><span>'+eur(sub)+'</span></div>'+
+   '<div class="tot"><span>Spedizione</span><span>'+(sh?eur(sh):"Gratuita")+'</span></div>'+
+   '<div class="tot meta"><span>di cui IVA 22%</span><span>'+eur(vat)+'</span></div>'+
+   '<div class="tot"><b>Totale</b><b>'+eur(tot)+'</b></div>'+
+   '<div class="chk"><input id="nm" placeholder="Nome e cognome"><input id="em" type="email" placeholder="Email"><input id="ad" placeholder="Indirizzo di consegna">'+
+   '<button class="p" id="go">Conferma ordine</button></div>';
+}
+function setQ(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();drawCart()}
+function open(on){$("ov").classList.toggle("on",on);$("dr").classList.toggle("on",on);if(on)drawCart()}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("button");if(!el)return;
+  var D=el.dataset;
+  if(D.add){setQ(+D.add,1);open(true)}
+  else if(D.u)setQ(+D.u,1);
+  else if(D.d)setQ(+D.d,-1);
+  else if(D.r){delete cart[D.r];save();drawCart()}
+  else if(el.id=="go"){
+    var nm=$("nm").value.trim(),em=$("em").value.trim(),ad=$("ad").value.trim();
+    if(!nm||em.indexOf("@")<1||!ad){alert("Compila nome, email valida e indirizzo.");return}
+    cart={};save();drawCart(nm);
+  }
+  else if(el.id=="cl2")open(false);
+});
+$("cb").onclick=function(){open(true)};
+$("cx").onclick=$("ov").onclick=function(){open(false)};
+["q","t","a","p","s"].forEach(function(i){$(i).addEventListener("input",render)});
+render();drawCart();
+</script>
+</body>
+</html>
